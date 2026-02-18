@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Domínio do Mercado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600&family=Anton&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['Cinzel', 'serif'],
+              sans: ['Inter', 'sans-serif'],
+              display: ['Anton', 'sans-serif'],
+            },
+            colors: {
+              gold: {
+                50: '#FFFAE0',
+                100: '#FFF9C4',
+                200: '#FFF59D',
+                300: '#FFF176',
+                400: '#FFEE58',
+                500: '#FFEB3B',
+                600: '#FDD835',
+                700: '#FBC02D',
+                800: '#F9A825',
+                900: '#F57F17',
+                950: '#422006',
+                DEFAULT: '#FFD700',
+              }
+            },
+            animation: {
+              'float': 'float 8s ease-in-out infinite',
+              'shine': 'shine 3s infinite linear',
+              'pulse-gold': 'pulseGold 4s infinite',
+              'shimmer-card': 'shimmerCard 2s infinite linear',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+                '50%': { transform: 'translate3d(0, -20px, 0)' },
+              },
+              shine: {
+                '0%': { backgroundPosition: '200% center' },
+                '100%': { backgroundPosition: '-200% center' },
+              },
+              pulseGold: {
+                '0%, 100%': { opacity: '0.5', transform: 'scale(1)' },
+                '50%': { opacity: '1', transform: 'scale(1.05)' },
+              },
+              shimmerCard: {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(100%)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #000000;
+        color: #ffffff;
+        overflow-x: hidden;
+      }
+      
+      /* Optimized Text Glow */
+      .text-glow {
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #B8860B, #FFD700, #B8860B);
+        border-radius: 4px;
+      }
+      
+      /* Hardware Accelerated Classes */
+      .gpu-accelerated {
+        will-change: transform, opacity;
+        transform: translateZ(0);
+      }
+      
+      .card-hologram::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(115deg, transparent 40%, rgba(255, 215, 0, 0.1) 45%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 215, 0, 0.1) 55%, transparent 60%);
+        background-size: 250% 100%;
+        opacity: 0;
+        transition: opacity 0.5s;
+        pointer-events: none;
+        z-index: 30;
+      }
+      .card-hologram:hover::before {
+        opacity: 1;
+        animation: shine 1.5s infinite linear;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.574.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.41.0",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
